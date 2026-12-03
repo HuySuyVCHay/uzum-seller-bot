@@ -6,7 +6,7 @@ from pathlib import Path
 
 from aiogram import Bot, Dispatcher, F
 from aiogram.client.default import DefaultBotProperties
-from aiogram.filters import CommandStart
+from aiogram.filters import Command, CommandStart
 from aiogram.types import (CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, KeyboardButton, Message,
                            ReplyKeyboardMarkup)
 from dotenv import load_dotenv
@@ -76,6 +76,7 @@ async def build_report(days: int) -> str:
 
 
 @dp.message(CommandStart())
+@dp.message(Command("help"))
 async def start(message: Message):
     mode = "демо-режим (тестовые данные)" if isinstance(client, DemoClient) else "подключён к Uzum Seller"
     shop = await asyncio.to_thread(client.shop_name)
